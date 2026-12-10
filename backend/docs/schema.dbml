@@ -1,0 +1,46 @@
+Table app_user {
+  id uuid [pk]
+  full_name varchar [not null]
+  email varchar [unique, not null]
+  password_hash varchar [not null]
+  phone varchar
+  role varchar [not null, default: 'MEMBER']
+  active boolean [not null, default: true]
+  qr_token varchar [unique, not null]
+}
+
+Table membership_plan {
+  id uuid [pk]
+  name varchar [not null]
+  description text
+  price decimal(10, 2) [not null]
+  duration_days integer [not null]
+  allowed_from time
+  allowed_until time
+  active boolean [not null, default: true]
+}
+
+Table subscription {
+  id uuid [pk]
+  app_user_id uuid [not null, ref: > app_user.id]
+  membership_plan_id uuid [not null, ref: > membership_plan.id]
+  price_paid decimal(10, 2) [not null]
+  starts_at timestamp [not null]
+  expires_at timestamp [not null]
+  status varchar [not null, default: 'ACTIVE']
+}
+
+Table check_in {
+  id uuid [pk]
+  app_user_id uuid [not null, ref: > app_user.id]
+  checked_in_at timestamp [not null]
+  granted boolean [not null]
+  denial_reason varchar
+}
+
+Table announcement {
+  id uuid [pk]
+  title varchar [not null]
+  message text [not null]
+  created_at timestamp [not null]
+}
