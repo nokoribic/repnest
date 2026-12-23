@@ -1,6 +1,7 @@
 package com.repnest.api.service;
 
 import com.repnest.api.entity.AppUser;
+import com.repnest.api.entity.Role;
 import com.repnest.api.repository.AppUserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -28,6 +29,7 @@ public class UserService {
         user.setFullName(fullName);
         user.setEmail(normalizedEmail);
         user.setPhone(phone != null ? phone.strip() : null);
+        user.setRole(Role.MEMBER);
         user.setPasswordHash(passwordEncoder.encode(rawPassword));
         user.setQrToken(UUID.randomUUID().toString());
 

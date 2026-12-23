@@ -1,6 +1,7 @@
 package com.repnest.api.dto;
 
 import com.repnest.api.entity.AppUser;
+import com.repnest.api.entity.Role;
 
 import java.util.UUID;
 
@@ -9,6 +10,7 @@ public record UserResponse(
         String fullName,
         String email,
         String phone,
+        Role role,
         String qrToken,
         boolean active
 ) {
@@ -18,6 +20,7 @@ public record UserResponse(
                 user.getFullName(),
                 user.getEmail(),
                 user.getPhone(),
+                user.getRole(),
                 user.getQrToken(),
                 user.isActive()
         );

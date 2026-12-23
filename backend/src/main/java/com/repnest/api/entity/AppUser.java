@@ -24,14 +24,19 @@ public class AppUser {
     @Column(nullable = true)
     private String phone;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String role = "MEMBER";
+    private Role role = Role.MEMBER;
 
     @Column(nullable = false)
     private boolean active = true;
 
     @Column(unique = true, nullable = false)
     private String qrToken;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "gym_id")
+    private Gym gym;
 
     public AppUser() {
 
@@ -77,13 +82,11 @@ public class AppUser {
         this.phone = phone;
     }
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
-        this.role = role;
-    }
+    public void setRole(Role role) {this.role = role;}
 
     public boolean isActive() {
         return active;
@@ -100,4 +103,8 @@ public class AppUser {
     public void setQrToken(String qrToken) {
         this.qrToken = qrToken;
     }
+
+    public Gym getGym() {return gym;}
+
+    public void setGym(Gym gym) {this.gym = gym;}
 }
